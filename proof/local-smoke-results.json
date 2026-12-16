@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "checks": [
+    "WebGL2 canvas",
+    "Before/After",
+    "palette",
+    "speed",
+    "amplitude",
+    "cursor toggle",
+    "pause",
+    "copy configuration",
+    "reset",
+    "desktop and mobile no horizontal overflow",
+    "reduced motion",
+    "no uncaught page errors"
+  ],
+  "screenshots": [
+    "desktop-after.webp",
+    "desktop-before.webp",
+    "mobile.webp"
+  ]
+}

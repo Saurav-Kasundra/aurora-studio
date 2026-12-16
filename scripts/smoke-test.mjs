@@ -1,0 +1,20 @@
+import {chromium} from 'playwright'; import assert from 'node:assert/strict'; import {mkdir} from 'node:fs/promises'; await mkdir('test-results',{recursive:true}); const url=process.env.APP_URL || 'http://127.0.0.1:4174/';
+(async()=>{const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
+const context=await browser.newContext({viewport:{width:1440,height:1050},permissions:['clipboard-read','clipboard-write']});const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto(url,{waitUntil:'networkidle'});await page.waitForTimeout(3000);
+await page.screenshot({path:'test-results/desktop-after.png',fullPage:true});
+assert.equal(await page.locator('.aurora-canvas').count(),1);assert.equal(await page.locator('.hero').getAttribute('data-mode'),'after');
+const gl=await page.evaluate(()=>{const c=document.querySelector('.aurora-canvas');const gl=c.getContext('webgl2');return !!gl&&c.width>0&&c.height>0});assert(gl,'WebGL2 canvas available');
+await page.getByRole('button',{name:'Before',exact:true}).click();assert.equal(await page.locator('.aurora-canvas').count(),0);await page.screenshot({path:'test-results/desktop-before.png',fullPage:true});
+await page.getByRole('button',{name:'After',exact:false}).first().click();assert.equal(await page.locator('.aurora-canvas').count(),1);
+await page.getByRole('button',{name:'Ultraviolet'}).click();assert.equal(await page.getByRole('button',{name:'Ultraviolet'}).getAttribute('aria-pressed'),'true');assert((await page.locator('pre').innerText()).includes('#823cfc'));
+await page.locator('#speed').fill('1.4');assert((await page.locator('pre').innerText()).includes('"speed": 1.4'));
+await page.locator('#amplitude').fill('1.7');assert((await page.locator('pre').innerText()).includes('"amplitude": 1.7'));
+await page.getByRole('switch',{name:'Cursor interaction'}).click();assert.equal(await page.getByRole('switch',{name:'Cursor interaction'}).getAttribute('aria-checked'),'false');
+await page.getByRole('switch',{name:'Pause motion'}).click();assert.equal(await page.getByRole('switch',{name:'Pause motion'}).getAttribute('aria-checked'),'true');
+await page.getByRole('button',{name:'Copy config'}).click();assert((await page.evaluate(()=>navigator.clipboard.readText())).includes('"speed": 1.4'));
+await page.getByRole('button',{name:'Reset',exact:true}).click();assert((await page.locator('pre').innerText()).includes('"speed": 0.7'));assert.equal(await page.getByRole('button',{name:'Borealis'}).getAttribute('aria-pressed'),'true');
+assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+const mobile=await context.newPage();await mobile.setViewportSize({width:390,height:844});mobile.on('pageerror',e=>errors.push(e.message));await mobile.goto(url);await mobile.waitForTimeout(2500);assert.equal(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await mobile.screenshot({path:'test-results/mobile.png',fullPage:true});
+const reduced=await browser.newPage({viewport:{width:1000,height:800},reducedMotion:'reduce'});await reduced.goto(url);assert.equal(await reduced.getByRole('switch',{name:'Reduced motion (system)'}).getAttribute('aria-checked'),'true');assert.equal(await reduced.getByRole('switch',{name:'Reduced motion (system)'}).isDisabled(),true);
+assert.deepEqual(errors,[]);console.log(JSON.stringify({status:'PASS',checks:['WebGL2 canvas','Before/After','palette','speed','amplitude','cursor toggle','pause','copy configuration','reset','desktop and mobile no horizontal overflow','reduced motion','no uncaught page errors'],screenshots:['desktop-after.png','desktop-before.png','mobile.png']},null,2));await browser.close()})().catch(e=>{console.error(e);process.exit(1)})
