@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Real Aurora WebGL canvas",
+    "Six live component modules",
+    "Blur text animation mounted",
+    "Blur text replay enabled",
+    "Magnetic CTA functional",
+    "Spotlight color changes",
+    "Glare component mounted",
+    "3D card toggles back",
+    "Before removes motion modules",
+    "Pause disables extra motion",
+    "Reset reenables motion",
+    "Desktop overflow absent",
+    "Mobile overflow absent",
+    "Reduced motion respected",
+    "No uncaught page errors"
+  ],
+  "errors": []
+}

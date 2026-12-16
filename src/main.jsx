@@ -2,6 +2,8 @@ import React, {useEffect, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import Aurora from './components/aurora/Aurora.jsx';
 import './styles.css';
+import Showcase,{HeroTitle,HeroMagnet} from './Showcase.jsx';
+import './showcase.css';
 
 const palettes = {
   Borealis: ['#3645f5','#3ad9b0','#8b5cf6'],
@@ -32,7 +34,7 @@ function App(){
  }
  const reset=()=>{setSettings(initial);setCopyError(false);setCopied(false)};
  return <div id="top" className="app">
-   <header className="site-header"><div className="shell header-inner"><Brand/><nav aria-label="Main navigation"><a href="#experience">Experience</a><a href="#lab">Effect lab</a><a href="#notes">Build notes</a></nav><a href="#lab" className="header-cta">Try the effect <span aria-hidden="true">↗</span></a></div></header>
+   <header className="site-header"><div className="shell header-inner"><Brand/><nav aria-label="Main navigation"><a href="#experience">Experience</a><a href="#showcase">Components</a><a href="#lab">Effect lab</a><a href="#notes">Build notes</a></nav><a href="#lab" className="header-cta">Try the effect <span aria-hidden="true">↗</span></a></div></header>
    <main className="shell">
       <section className={'hero '+(active?'after':'before')} id="experience" aria-label="Interactive Aurora demonstration" data-mode={mode}>
         <div className="hero-backdrop" aria-hidden="true" style={{'--p1':colors[0],'--p2':colors[1],'--p3':colors[2]}}>
@@ -40,13 +42,13 @@ function App(){
         </div>
         <div className="hero-shade" aria-hidden="true"/>
         <div className="hero-content">
-          <div className="hero-top"><span className="eyebrow"><span className="tiny-dot"/> A FRONTEND EXPERIMENT</span><div className="mode-control" aria-label="Compare before and after"><button aria-pressed={!active} onClick={()=>update('mode','before')}>Before</button><button aria-pressed={active} className={active?'selected':''} onClick={()=>update('mode','after')}>After <span aria-hidden="true">✳</span></button></div></div>
+          <div className="hero-top"><span className="eyebrow"><span className="tiny-dot"/> REACT BITS · MOTION STUDIO</span><div className="mode-control" aria-label="Compare before and after"><button aria-pressed={!active} onClick={()=>update('mode','before')}>Before</button><button aria-pressed={active} className={active?'selected':''} onClick={()=>update('mode','after')}>After <span aria-hidden="true">✳</span></button></div></div>
           <div className="hero-main">
             <div className="hero-copy">
               <p className="kicker">Interaction. Atmosphere. Expression.</p>
-              <h1>Make the<br/>web <em>feel alive.</em></h1>
-              <p className="hero-lede">One animated background. A completely different feeling. Discover what thoughtful motion can do for a digital experience.</p>
-              <div className="hero-actions"><a className="primary" href="#lab">Explore the effect <span aria-hidden="true">↗</span></a><button className="secondary" onClick={()=>update('mode',active?'before':'after')}>{active?'View static layout':'Enable Aurora'}</button></div>
+              <HeroTitle enabled={active&&!motionPaused}/>
+              <p className="hero-lede">Six real React Bits effects, one cohesive interface. Discover how motion, material and interaction turn a static layout into a premium experience.</p>
+              <div className="hero-actions"><HeroMagnet enabled={active&&!motionPaused}><a className="primary" href="#showcase">Explore the components <span aria-hidden="true">↗</span></a></HeroMagnet><button className="secondary" onClick={()=>update('mode',active?'before':'after')}>{active?'View static layout':'Enable Aurora'}</button></div>
             </div>
             <aside className="scene-card" aria-label="Current scene status">
               <div className="scene-head"><span>LIVE SCENE</span><span className="status"><i/>{active?(motionPaused?'PAUSED':'ACTIVE'):'STATIC'}</span></div>
@@ -57,6 +59,7 @@ function App(){
           <div className="hero-footer"><span><i/> {active?'React Bits Aurora':'Static background'} · {active?(motionPaused?'Motion off':'Motion on'):'No animation'}</span><a href="#lab">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a></div>
         </div>
       </section>
+      <Showcase enabled={active} paused={motionPaused}/>
       <section id="lab" className="lab">
         <div className="section-heading"><div><p className="section-kicker">INTERACTIVE CONTROLS</p><h2>Find your own atmosphere.</h2></div><p>Change the palette, energy and motion, then compare the same layout without the effect.</p></div>
         <div className="lab-grid">
@@ -69,13 +72,13 @@ function App(){
       <section className="notes" id="notes">
          <div className="section-heading"><div><p className="section-kicker">BUILD NOTES</p><h2>Motion with intention.</h2></div><p>Same content, same layout — a visual layer makes the difference. The controls keep the experience in your hands.</p></div>
          <div className="notes-grid">
-           <article><span className="note-icon">01</span><h3>Real component</h3><p>Uses the official Aurora source from React Bits, not a static visual imitation.</p><a href="https://www.reactbits.dev/backgrounds/aurora" target="_blank" rel="noreferrer">Explore documentation ↗</a></article>
+           <article><span className="note-icon">01</span><h3>Real component</h3><p>Six official React Bits components integrated into one original UI, not static visual imitations.</p><a href="https://www.reactbits.dev/backgrounds/aurora" target="_blank" rel="noreferrer">Explore documentation ↗</a></article>
            <article><span className="note-icon">02</span><h3>Responsive & accessible</h3><p>Keyboard-ready controls, a pause switch and support for your reduced-motion preference. Static background fallback for devices without WebGL 2.</p></article>
            <article><span className="note-icon">03</span><h3>Performance conscious</h3><p>One effect canvas, a capped device pixel ratio and an unmounted effect in Before mode.</p></article>
          </div>
       </section>
    </main>
-   <footer className="footer shell"><Brand/><p>Design experiment by Saurav Kasundra · React Bits Aurora by David Haz</p><a href="https://github.com/DavidHDev/react-bits" target="_blank" rel="noreferrer">React Bits source ↗</a></footer>
+   <footer className="footer shell"><Brand/><p>Design experiment by Saurav Kasundra · React Bits components by David Haz</p><a href="https://github.com/DavidHDev/react-bits" target="_blank" rel="noreferrer">React Bits source ↗</a></footer>
  </div>
 }
 createRoot(document.getElementById('root')).render(<App/>);
